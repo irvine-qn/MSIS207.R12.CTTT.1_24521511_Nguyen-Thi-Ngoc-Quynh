@@ -1,0 +1,20 @@
+# Lab 5 Evidence API
+
+Base URL: configure the deployment origin.
+
+## Read endpoints
+
+- `GET /api/v2/reels` — list evidence reels.
+- `GET /api/v2/reels/:id/telemetry` — retrieve telemetry for a reel.
+
+These discovery endpoints are specified for the application contract. They are not implemented in this exercise yet.
+
+## Rate limits
+
+- Documented service limit: 100 requests per minute. Configure this limit at the API gateway before deployment.
+
+## Mutation policy
+
+- `PATCH /api/v2/reels/:id/endorse` changes endorsement state.
+- `POST /api/v2/messages` requires a Firebase ID token.
+- Agent initiated message mutations require explicit human approval before the request is sent.
