@@ -1,4 +1,6 @@
 import { useAppDispatch, useAppState } from '../context/AppProvider.jsx'
+import { useEvidenceMcp } from '../hooks/useEvidenceMcp.js'
+import { useMemo } from 'react'
 
 const clips = [
   { _id: 'clip-1', player: 'Nova', tag: 'aim', title: 'Crosshair placement', fps: 60, endorsements: 12 },
@@ -13,10 +15,11 @@ const clips = [
 export default function EvidenceGrid() {
   const { theme, filterTag, currentPage, pageSize } = useAppState()
   const dispatch = useAppDispatch()
-  const filtered = filterTag === 'all' ? clips : clips.filter((clip) => clip.tag === filterTag)
+  const filtered = useMemo(() => filterTag === 'all' ? clips : clips.filter((clip) => clip.tag === filterTag), [filterTag])
   const totalPages = Math.ceil(filtered.length / pageSize) || 1
   const startIdx = (currentPage - 1) * pageSize
   const visibleItems = filtered.slice(startIdx, startIdx + pageSize)
+  useEvidenceMcp(clips)
   const tags = ['all', ...new Set(clips.map((clip) => clip.tag))]
   return <main className="evidence-page" data-theme={theme}>
     <header className="page-header"><div><p className="eyebrow">S3T · MATCH REVIEW</p><h1>Evidence clips</h1><p>Review player telemetry and match moments.</p></div><button className="theme-toggle" onClick={() => dispatch({ type: 'TOGGLE_THEME' })}>Switch theme</button></header>
