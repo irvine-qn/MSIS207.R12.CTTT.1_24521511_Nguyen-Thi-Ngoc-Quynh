@@ -20,7 +20,7 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 @container (min-width: 36rem) { .evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @container (min-width: 58rem) { .evidence-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 420px) { .page-header { align-items: flex-start; flex-direction: column; } }
-.reels-section { margin: 4rem auto 0; max-width: 80rem; }.reels-feed { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; }
-.reel-card { position: relative; height: 100dvh; scroll-snap-align: start; background: #101a20; }.reel-card video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.reel-overlay { position: absolute; inset: auto 1rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; color: white; text-shadow: 0 1px 4px #000; }.reel-overlay button { text-shadow: none; }
+.reels-section { margin: 4rem auto 0; max-width: 80rem; }.reels-section > header { margin-bottom: 1rem; }.reels-feed { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; }
+.reel-card { position: relative; height: 100dvh; scroll-snap-align: start; background: #101a20; }.reel-card iframe { display: block; width: 100%; height: 100%; border: 0; }
+.reel-overlay { position: absolute; inset: auto 1rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; color: white; text-shadow: 0 1px 4px #000; }.reel-overlay div { display: grid; gap: .15rem; margin-right: auto; }.reel-overlay span { font-size: .875rem; }.reel-overlay button, .reel-overlay a { text-shadow: none; }.reel-overlay a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; padding: .65rem 1rem; border-radius: 999px; color: #173246; background: white; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; } }
