@@ -8,7 +8,7 @@ function AppContent() {
   const { activeRoom } = useAppState()
   useRealtimeRoom(activeRoom)
   useWebMcpChatTools(activeRoom)
-  return <><EvidenceGrid /><Reels /></>
+  return <main><EvidenceGrid /><Reels /></main>
 }
 
 export default function App() { return <AppContent /> }
