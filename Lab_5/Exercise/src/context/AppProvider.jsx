@@ -5,7 +5,7 @@ export const AppDispatchContext = createContext(null)
 
 const initialState = {
   theme: 'light', activeTab: 'evidence', activeRoom: 'general', evidenceList: [],
-  filterTag: 'all', currentPage: 1, pageSize: 6,
+  filterTag: 'all', currentPage: 1, pageSize: 3,
 }
 
 export function appReducer(state, action) {

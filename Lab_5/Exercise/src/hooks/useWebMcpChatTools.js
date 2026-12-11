@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import { auth } from '../lib/firebase.js'
 
 export function useWebMcpChatTools(roomId) {
   useEffect(() => {
@@ -16,6 +15,7 @@ export function useWebMcpChatTools(roomId) {
         if (typeof interaction !== 'function') throw new Error('User approval is not available')
         const approved = await interaction.call(client ?? modelContext, { message: `Send this support message?\n\n${text}` })
         if (!approved) throw new Error('Message cancelled: user did not approve')
+        const { auth } = await import('../lib/firebase.js')
         if (!auth?.currentUser) throw new Error('Sign in is required to send a message')
         const token = await auth.currentUser.getIdToken()
         const response = await fetch(`${import.meta.env.VITE_API_URL ?? 'http://localhost:3001'}/api/v2/messages`, {

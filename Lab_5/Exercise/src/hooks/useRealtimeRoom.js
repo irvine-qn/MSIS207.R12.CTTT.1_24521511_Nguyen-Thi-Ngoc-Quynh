@@ -1,5 +1,4 @@
 import { useEffect } from 'react'
-import Pusher from 'pusher-js'
 import { useAppDispatch } from '../context/AppProvider.jsx'
 
 export function useRealtimeRoom(roomId) {
@@ -8,11 +7,19 @@ export function useRealtimeRoom(roomId) {
     const key = import.meta.env.VITE_PUSHER_KEY
     const cluster = import.meta.env.VITE_PUSHER_CLUSTER
     if (!key || !cluster || !roomId) return undefined
-    const pusher = new Pusher(key, { cluster })
+    let pusher
+    let channel
+    let disposed = false
     const channelName = `room-${roomId}`
-    const channel = pusher.subscribe(channelName)
     const onMessage = (data) => dispatch({ type: 'APPEND_MESSAGE', payload: data })
-    channel.bind('chat-message', onMessage)
-    return () => { channel.unbind_all(); pusher.unsubscribe(channelName); pusher.disconnect() }
+    async function connect() {
+      const { default: Pusher } = await import('pusher-js')
+      if (disposed) return
+      pusher = new Pusher(key, { cluster })
+      channel = pusher.subscribe(channelName)
+      channel.bind('chat-message', onMessage)
+    }
+    void connect()
+    return () => { disposed = true; channel?.unbind_all(); pusher?.unsubscribe(channelName); pusher?.disconnect() }
   }, [roomId, dispatch])
 }
