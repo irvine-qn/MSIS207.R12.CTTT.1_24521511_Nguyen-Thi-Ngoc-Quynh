@@ -39,7 +39,7 @@ export default function ReelCard({ reel }) {
   }
 
   return <article className="reel-card" ref={containerRef}>
-    <iframe ref={frameRef} src={reel.embedUrl} title={reel.label} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+    <iframe ref={frameRef} src={reel.embedUrl} title={reel.label} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
     <div className="reel-overlay"><div><strong>{reel.label}</strong><span>YouTube source</span></div><button type="button" aria-pressed={playing} aria-label="Toggle reel playback" onClick={togglePlayback}>{playing ? 'Pause' : 'Play'}</button><button type="button" aria-pressed={muted} aria-label="Toggle reel sound" onClick={toggleSound}>{muted ? 'Unmute' : 'Mute'}</button><a href={reel.sourceUrl} target="_blank" rel="noreferrer">Open on YouTube</a></div>
   </article>
 }
